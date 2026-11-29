@@ -40,23 +40,53 @@ class CircularBuffer {
       }
     }
 
+    unsigned char& pop() {
+      //returns the tail then iterates
+      
+      if(_count == 0) {
+        throw std::underflow_error("buffer is empty");
+      }
+
+      unsigned char& val = _buffer[_tail];
+
+      //advance tail
+      _tail = (_tail + 1) % CAPACITY;
+
+      // decrement count;
+      _count--;
+
+      return val;
+    }
+
     void displayBufferContents() {
       for (unsigned char &c : _buffer) {
-        cout << c << ",";
+        cout << static_cast<int>(c) << ",";
       }
       cout << "\n";
     }
+    
+    unsigned char& peek() {
+      // the tail tracks the most recent unread elements
+      // the head tracks the most recently written elements
+      // so peek should return the address of tail
+      return _buffer[_tail];
+    }
+
+    
 };
 
 int main() {
   CircularBuffer circbuff; 
   circbuff.displayBufferContents();
 
-  circbuff.push('a');
+  // populate the buffer 
+  //
+  for(int i = 1; i <= 16; i++) {
+    circbuff.push(i);
+    circbuff.displayBufferContents();
+  }
 
-  circbuff.displayBufferContents();
-
-  circbuff.push('b');
+  circbuff.push(17);
 
   circbuff.displayBufferContents();
   return 0;
