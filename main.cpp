@@ -40,14 +40,14 @@ class CircularBuffer {
       }
     }
 
-    unsigned char& pop() {
+    unsigned char pop() {
       //returns the tail then iterates
       
       if(_count == 0) {
         throw std::underflow_error("buffer is empty");
       }
 
-      unsigned char& val = _buffer[_tail];
+      unsigned char val = _buffer[_tail];
 
       //advance tail
       _tail = (_tail + 1) % CAPACITY;
@@ -65,7 +65,7 @@ class CircularBuffer {
       cout << "\n";
     }
     
-    unsigned char& peek() {
+    unsigned char peek() {
       // the tail tracks the most recent unread elements
       // the head tracks the most recently written elements
       // so peek should return the address of tail
