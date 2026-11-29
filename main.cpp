@@ -39,9 +39,25 @@ class CircularBuffer {
         _count++;
       }
     }
+
+    void displayBufferContents() {
+      for (unsigned char &c : _buffer) {
+        cout << c << ",";
+      }
+      cout << "\n";
+    }
 };
 
 int main() {
-  CircularBuffer circbuff;
+  CircularBuffer circbuff; 
+  circbuff.displayBufferContents();
+
+  circbuff.push('a');
+
+  circbuff.displayBufferContents();
+
+  circbuff.push('b');
+
+  circbuff.displayBufferContents();
   return 0;
 }
